@@ -65,6 +65,13 @@ const server = createServer(async (request, response) => {
       return;
     }
 
+    if (pathname.endsWith('/index.html')) {
+      const directory = url.pathname.slice(0, url.pathname.lastIndexOf('/') + 1);
+      response.writeHead(308, { Location: `${directory}${url.search}` });
+      response.end();
+      return;
+    }
+
     const body = request.method === 'HEAD' ? undefined : await readFile(file);
     response.writeHead(200, {
       'Content-Type': contentTypes[extname(file).toLowerCase()] || 'application/octet-stream',

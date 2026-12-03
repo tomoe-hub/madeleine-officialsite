@@ -2,6 +2,12 @@
 
 (() => {
   const root = new URL('../', document.currentScript.src);
+  const pageLocation = new URL(window.location.href);
+  if (root.protocol !== 'file:' && pageLocation.pathname.endsWith('/index.html')) {
+    pageLocation.pathname = pageLocation.pathname.slice(0, -'index.html'.length);
+    history.replaceState(history.state, '', pageLocation);
+  }
+
   const currentPage = document.body.dataset.page;
   // File previews need the document name. A web server resolves directory indexes.
   const pageUrl = (path) => new URL(root.protocol === 'file:' ? `${path}index.html` : path, root);
